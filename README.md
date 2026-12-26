@@ -2,7 +2,7 @@
 
 Catch a missing `{{name}}`, a discount that changes from 20% to 25%, or a 14-day trial translated as seven days. Check JSON translation files locally or review new findings in a GitHub pull request.
 
-**[Launch the free demo](https://izaksmn.github.io/LocaleGate/)** · [Download for offline use](https://github.com/izaksmn/LocaleGate/archive/refs/heads/main.zip) · [Register team interest](mailto:contentcreation.company.ltd+localegate@gmail.com?subject=LocaleGate%20Team%20pilot&body=Please%20notify%20me%20about%20LocaleGate%20Team.%20)%3A%20%0AMost%20useful%20feature%3A%20%0A%0AThis%20is%20a%20public%2C%20non-binding%20expression%20of%20interest.%20Please%20omit%20personal%20details%2C%20private%20code%20and%20company%20names.)
+**[Launch the free demo](https://izaksmn.github.io/LocaleGate/)** · [Download for offline use](https://github.com/izaksmn/LocaleGate/archive/refs/heads/main.zip) · [Register team interest](mailto:contentcreation.company.ltd+localegate@gmail.com?subject=LocaleGate%20Team%20pilot&body=Please%20notify%20me%20about%20LocaleGate%20Team.%20)
 
 ## Try it in 30 seconds
 
@@ -60,8 +60,8 @@ For a vendored alternative use [this workflow](.github/workflows/locale.yml) wit
 
 Use simple UTF-8 JSON string catalogues. Missing keys, markup and numeric differences need human review. Localised numbers and intentional price changes can trigger alerts. Checks flag extra keys, changed HTTP links and selected time units next to digits. Localised links may be intentional. Complex ICU syntax, changes in meaning, reordered amounts and target-only keys can go undetected. Use the results as review prompts.
 
-## Team pilot · proposed £49 per organisation per month
+## LocaleGate Team · £49/month
 
-We are testing demand for shared rules, expiring exceptions and release history across repositories. These features are planned. The local checker is free to try.
+[Get the Team download on Gumroad](https://contentcraft266.gumroad.com/l/localegate-team?utm_source=github_readme) · [Private enquiries](mailto:contentcreation.company.ltd+localegate@gmail.com?subject=LocaleGate%20Team%20pilot&body=Please%20notify%20me%20about%20LocaleGate%20Team.%20)
 
-[Register interest by email](mailto:contentcreation.company.ltd+localegate@gmail.com?subject=LocaleGate%20Team%20pilot&body=Please%20notify%20me%20about%20LocaleGate%20Team.%20)%3A%20%0AMost%20useful%20feature%3A%20%0A%0AThis%20is%20a%20public%2C%20non-binding%20expression%20of%20interest.%20Please%20omit%20personal%20details%2C%20private%20code%20and%20company%20names.). No calls, payment or purchase commitment. Keep identifying details and private data out of the email.
+Track multiple projects, compare snapshots and expire exceptions. Share a saved local workspace with one editor at a time. No cloud sync. Recurring membership billed monthly until cancelled. The browser checker and GitHub Action remain free.
