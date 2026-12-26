@@ -1,21 +1,46 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LocaleGate • Release check</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#15293e;font:15px/1.55 system-ui}header{background:#102940;color:white}main,header div{max-width:1100px;margin:auto;padding:24px}header div,.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header div{justify-content:space-between}header b{font-size:21px}header span{color:#86e3cd}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.05em;line-height:1.1;margin:16px 0}p,small{color:#516479}section,article,.tile{background:white;border:1px solid #dce3ea;border-radius:12px;padding:18px;margin:12px 0}.tile,label{flex:1;min-width:140px}.tile b{display:block;font-size:30px}button,input,select{font:inherit;max-width:100%;padding:9px;border-radius:7px;border:1px solid #c7d2db;background:white;color:inherit}input[type=file]{display:block;width:100%;margin-top:6px;font-size:13px}button{cursor:pointer;font-weight:600}button.primary{background:#00695f;color:white;border-color:#00695f}button:hover{box-shadow:0 0 0 3px #99ddcd}strong{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#00695f}.Block{color:#b02a38}.Review{color:#955500}article{overflow-wrap:anywhere;border-left:4px solid #d8a63c}article.bad{border-left-color:#cc5263}code{font-size:14px}article div{flex:1;min-width:150px}article .row{margin-top:10px}#msg{font-weight:600}#find{flex:1}h2{margin:12px 0;font-size:21px}@media(max-width:600px){main{padding:14px}label{flex-basis:100%}.tile{min-width:40%;margin:0}}</style>
-<header><div><b>◩ &nbsp;LocaleGate</b><span>● &nbsp; Offline · Files stay on this device</span></div></header>
-<main><strong>Release checks &nbsp; / &nbsp; JSON</strong><h1>Catch translation errors before release.</h1>
-<p>Check placeholders, blank values, numbers, currencies and markup across languages. Try the example below or choose your own files.</p>
-<section><div class=row><label>1 &nbsp; Source JSON<input id=src type=file accept=.json></label><label>2 &nbsp; Translations<input id=dst type=file multiple accept=.json></label><button class=primary id=run>Run checks</button><button id=demo>Reset demo</button></div></section>
-<div id=msg role=status></div><div id=stats class=row></div>
-<div class=row><h2>Findings</h2><select id=lang aria-label=Language></select><select id=level aria-label=Severity><option>All levels</option><option>Block</option><option>Review</option></select><input type=search id=find placeholder="Search keys or rules" aria-label=Search><button id=save>Export CSV</button></div>
-<div id=list></div><button id=more>Show more</button><p>Block indicates a suspected structural failure. Review numbers and missing keys manually, especially plurals and fallbacks. This checker cannot certify translation accuracy. Use simple JSON string catalogues under 2 MB each. Complex ICU messages, positional formatting, duplicate JSON keys and target-only keys are outside scope.</p><section><strong>LocaleGate for teams · proposed £49/month</strong><h2>Manage checks across repositories</h2><p>Interested in shared rules, expiring exceptions and release history? Register interest through a public GitHub issue. No file data is attached. No payment or commitment. Please omit confidential details.</p><a href="https://github.com/izaksmn/LocaleGate/issues/new?title=Team%20pilot%20interest&amp;body=I%20am%20interested%20in%20the%20proposed%20%C2%A349%2Fmonth%20team%20pilot.%0A%0ANumber%20of%20repositories%20(range%20only)%3A%20%0AMost%20useful%20feature%3A%20%0A%0AThis%20is%20a%20public%2C%20non-binding%20expression%20of%20interest.%20Please%20omit%20personal%20details%2C%20private%20code%20and%20company%20names." target="_blank" rel="noopener noreferrer">Register team interest ↗</a> &nbsp; <a href="https://github.com/izaksmn/LocaleGate">Source &amp; setup</a></section></main>
-<script>function audit(src,dst){
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LocaleGate | Free JSON translation checker for i18n</title>
+<meta name="description" content="Compare translation JSON locally. Check placeholders, discount changes, links and trial durations in your browser or GitHub Actions."><style>*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#15293e;font:15px/1.55 system-ui}header{background:#102940;color:white}main,header div{max-width:1100px;margin:auto;padding:24px}header div,.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header div{justify-content:space-between}header b{font-size:21px}header span{color:#86e3cd}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.05em;line-height:1.1;margin:16px 0}p,small{color:#516479}section,article,.tile{background:white;border:1px solid #dce3ea;border-radius:12px;padding:18px;margin:12px 0}.tile,label{flex:1;min-width:140px}.tile b{display:block;font-size:30px}button,input,select{font:inherit;max-width:100%;padding:9px;border-radius:7px;border:1px solid #c7d2db;background:white;color:inherit}input[type=file]{display:block;width:100%;margin-top:6px;font-size:13px}button{cursor:pointer;font-weight:600}button.primary{background:#00695f;color:white;border-color:#00695f}button:hover{box-shadow:0 0 0 3px #99ddcd}strong{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#00695f}.Block{color:#b02a38}.Review{color:#955500}article{overflow-wrap:anywhere;border-left:4px solid #d8a63c}article.bad{border-left-color:#cc5263}code{font-size:14px}article div{flex:1;min-width:150px}article .row{margin-top:10px}#msg{font-weight:600}#find{flex:1}h2{margin:12px 0;font-size:21px}@media(max-width:600px){main{padding:14px}label{flex-basis:100%}.tile{min-width:40%;margin:0}}textarea{width:100%;font:14px/1.5 monospace;border:1px solid #bac9d7;border-radius:8px;padding:12px;resize:vertical}a{color:#00665d;font-weight:600}header a{color:#a5f4df}summary{font-weight:650;cursor:pointer;padding:10px 0}section{box-shadow:0 3px 12px #10294008}article section{background:#f5f8fa;margin-bottom:0}#msg{overflow-wrap:anywhere}#msg.error{color:#a32a38;background:#fff0ed;padding:14px}#msg.sample{border-left:4px solid #087f73;padding-left:12px}#results[hidden]{display:none}.row>*{min-width:0}#stats .tile{min-width:130px}#list section div{min-width:140px}.row label{min-width:190px}button:disabled{opacity:.5}#count{color:#40556b}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d58100}h1{max-width:780px}#pitch{background:#e3f6f1;border-color:#a6dbd1}#pitch a{display:inline-block;margin:4px}#pitch p{color:#304f50}@media(max-width:640px){.row label,#list section div{flex-basis:100%}#stats .tile{min-width:42%}#find{flex-basis:100%}#stats{margin:16px 0}main{padding:12px}section,article{padding:13px}} </style>
+<header><div><b>◩ &nbsp;LocaleGate</b><span>● &nbsp; Local processing · <a href="#pitch">Team pilot</a></span></div></header>
+<main><strong>Free JSON translation checker &nbsp; / &nbsp; v0.2</strong><h1>Catch translation errors before release.</h1>
+<p>A 14-day trial becomes 7 days. A variable disappears. Compare your JSON files before shipping. No signup or file uploads to a server.</p>
+<section><details id=paste><summary>Paste two JSON snippets</summary><div class=row><label>Source<textarea rows=4 id=left spellcheck=false>{"trial":"Free for 14 days"}</textarea></label><label>Translation<textarea rows=4 id=right spellcheck=false>{"trial":"Gratis por 14 meses"}</textarea></label></div><button class=primary id=compare>Compare text</button></details><hr style="border:0;border-top:1px solid #dae3ea"><div class=row><label>1 &nbsp; Source JSON<input id=src type=file accept=.json></label><label>2 &nbsp; Translations<input id=dst type=file multiple accept=.json></label><button class=primary id=run>Run checks</button><button id=demo>Load demo</button></div></section>
+<div id=msg role=status></div><div id=results><div id=stats class=row></div>
+<div class=row><h2>Findings</h2><span role=status id=count></span><select id=lang aria-label=Language></select><select id=level aria-label=Severity><option>All levels</option><option>Block</option><option>Review</option></select><input type=search id=find placeholder="Search keys or rules" aria-label=Search><button id=save>Export CSV</button></div>
+<div id=list></div><button id=more>Show more</button></div><details><summary>How to interpret results and protect your data</summary><p>CSV exports include source and translated text. Each file must be under 2 MB. Select up to 12 translations. Duplicate keys stop the check. Time units are checked for selected languages when recognised on both sides. Block indicates a suspected structural failure. Review numbers and missing keys manually, especially plurals and fallbacks. This checker cannot certify translation accuracy. Use simple JSON string catalogues under 2 MB each. Complex ICU messages, positional formatting and changes in meaning can go undetected.</p></details><section id=pitch><strong>LocaleGate for teams · proposed £49/month</strong><h2>Manage checks across repositories</h2><p>Interested in shared rules, expiring exceptions and release history? Register interest through a public GitHub issue. No file data is attached. No payment or commitment. Please omit confidential details.</p><a href="https://github.com/izaksmn/LocaleGate/issues/new?title=Team%20pilot%20interest&amp;body=I%20am%20interested%20in%20the%20proposed%20%C2%A349%2Fmonth%20team%20pilot.%0A%0ANumber%20of%20repositories%20(range%20only)%3A%20%0AMost%20useful%20feature%3A%20%0A%0AThis%20is%20a%20public%2C%20non-binding%20expression%20of%20interest.%20Please%20omit%20personal%20details%2C%20private%20code%20and%20company%20names." target="_blank" rel="noopener noreferrer">Register team interest ↗</a> &nbsp; <a href="https://github.com/izaksmn/LocaleGate">Source &amp; setup</a></section></main>
+<script>function parseCatalogue(raw){
+ const text=raw.replace(/^\uFEFF/,'')
+ let value
+ try{value=JSON.parse(text)}catch{throw Error('Invalid JSON. Check commas, quotes and brackets.')}
+ const stack=[]
+ for(const match of text.matchAll(/"(?:\\.|[^"\\])*"\s*:?|[{}[\]]/g)){
+  const token=match[0]
+  if(token==='{'||token==='['){stack.push(new Set);if(stack.length>100)throw Error('Too many nested levels')}
+  else if(token==='}'||token===']')stack.pop()
+  else if(token.endsWith(':')){
+   const key=JSON.parse(token.slice(0,-1)),keys=stack.at(-1)
+   if(keys.has(key))throw Error('Duplicate JSON key '+key.slice(0,80))
+   keys.add(key)
+  }
+ }
+ return value
+}
+function audit(src,dst){
  function flatten(o){
  const m=new Map
  function walk(v,k){if(typeof v==='string')m.set(k,v);else if(v&&typeof v==='object')for(const [p,x] of Object.entries(v))walk(x,k+'/'+p.replaceAll('~','~0').replaceAll('/','~1'));else throw Error('Expected string at '+k)}
  if(!o||typeof o!=='object')throw Error('Expected JSON object')
- walk(o,'');if(!m.size)throw Error('Empty catalogue');return m}
+ walk(o,'');if(!m.size&&o===src)throw Error('Empty catalogue');return m}
  const a=flatten(src),b=flatten(dst),issues=[];let compared=0
- const token=/\{\{\s*[-\w.]+\s*\}\}|\{[\p{L}\p{N}_.-]+\}|%(?:\d+\$)?[sdif]/gu
+ const token=/\{\{\s*[\p{L}\p{N}_.-]+\s*\}\}|\{[\p{L}\p{N}_.-]+\}|%(?:\d+\$)?[sdif]/gu
  const nums=s=>s.normalize('NFKC').replace(token,'').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/٫/g,'.').replace(/٪/g,'%').replace(/\s+%/g,'%').match(/[-−]?\d+(?:[.,]\d+)*%?|[$€£¥₹]|\b(?:USD|GBP|EUR|JPY|BRL|INR|AUD|CAD)\b/g)||[]
+ const duration=s=>{
+  const unitGroups=[
+   ['day','days','jour','jours','día','días','giorno','giorni','tag','tage','tagen','dni','dnia','дней','يوم','يوما','أيام','日','天'],
+   ['month','months','mois','mes','meses','mese','mesi','monat','monate','monaten','miesięcy','شهر','شهرا','أشهر','か月','ヶ月','个月'],
+   ['year','years','an','ans','año','años','anno','anni','jahr','jahre','lat','سنة','年'],
+   ['week','weeks','semaine','semaines','semana','semanas','settimana','settimane','woche','wochen','tygodni','أسبوع','週間','周']]
+  return [...s.toLowerCase().normalize('NFKC').replace(/\p{M}/gu,'').matchAll(/\p{Nd}+\s*(\p{L}+)/gu)].map(m=>unitGroups.find(a=>a.includes(m[1]))?.[0]).filter(Boolean)
+ }
  for(const [key,source] of a){
  const target=b.get(key),flag=(level,rule,detail)=>issues.push({level,key,rule,detail,source,target:target??''})
  if(target===undefined){flag('Review','Missing key','Check fallback or plural rules');continue}
@@ -25,16 +50,21 @@
  const vars=s=>(s.match(token)||[]).map(x=>x.replace(/\s/g,''))
  check(vars(source),vars(target),/[{][^{}]*,/.test(source+target)?'Review':'Block','Placeholder')
  check(nums(source),nums(target),'Review',/price|pay|bill|cost|refund|trial|plan|checkout/i.test(key)?'Commercial value':'Number or currency')
+ const left=duration(source),right=duration(target)
+ if(left.length&&right.length)check(left,right,'Review','Time unit')
+ const links=s=>s.match(/https?:\/\/[^\s<>"']+/gi)||[]
+ check(links(source),links(target),'Review','Link destination')
  const tags=s=>s.match(/<\/?[\w-]+(?=[\s/>])/g)||[]
  check(tags(source),tags(target),'Review','Markup')
  }
+ for(const [key,target] of b)if(!a.has(key))issues.push({level:'Review',rule:'Extra key',key,detail:'Absent from source. Check plural variants.',source:'',target})
  return {total:a.size,compared,issues}
 }
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let rows=[],shown=[],limit=50
 function display(base,sets,name){
-let n=0;rows=[]
-for(let [file,data] of sets){let r=audit(base,data);n+=r.compared;rows.push(...r.issues.map(x=>({file,...x})))}
+$('results').hidden=false;$('msg').className=name.startsWith('Sample')?'sample':'';let n=0;rows=[]
+for(let [file,data] of sets){let r=audit(base,data);n+=r.compared;for(const x of r.issues)rows.push({file,...x})}
 rows.sort((a,b)=>a.level.localeCompare(b.level)||Number(a.rule==='Missing key')-Number(b.rule==='Missing key'))
 $('lang').replaceChildren(new Option('All translations',''),...sets.map(([s])=>new Option(s,s)))
 $('level').selectedIndex=0;$('find').value='';$('msg').textContent=name
@@ -44,15 +74,29 @@ render()}
 function render(reset=true){
 if(reset)limit=50
 shown=rows.filter(x=>(!$('lang').value||x.file===$('lang').value)&&(!$('level').selectedIndex||x.level===$('level').value)&&(x.key+x.rule).toLowerCase().includes($('find').value.toLowerCase()))
-$('list').innerHTML=shown.slice(0,limit).map(x=>'<article class="'+(x.level==='Block'?'bad':'')+'"><strong class="'+x.level+'">'+x.level+' · '+esc(x.file)+' · '+x.rule+'</strong><br><code>'+esc(x.key)+'</code> &nbsp; '+esc(x.detail)+'<section class=row><div><small>Source</small><br><bdi>'+esc(x.source)+'</bdi></div><div><small>Translation</small><br><bdi>'+esc(x.target||'—')+'</bdi></div></section></article>').join('')||'<p>No findings in this view.</p>'
+$('count').textContent=shown.length+' of '+rows.length
+$('list').innerHTML=shown.slice(0,limit).map(x=>'<article class="'+(x.level==='Block'?'bad':'')+'"><strong class="'+x.level+'">'+x.level+' · '+esc(x.file)+' · '+x.rule+'</strong><br><code>'+esc(x.key)+'</code> &nbsp; '+esc(x.detail)+'<section class=row><div><small>Source</small><br><bdi>'+esc(x.source)+'</bdi></div><div><small>Translation</small><br><bdi>'+esc(x.target||'—')+'</bdi></div></section></article>').join('')||(rows.length?'<p>No matches. Clear the search or change your filters.</p>':'<p>No differences detected by these checks. Review meaning separately.</p>')
 $('more').hidden=limit>=shown.length;$('save').disabled=!shown.length}
 for(let k of ['level','find','lang'])$(k).oninput=()=>render()
 $('more').onclick=()=>{limit+=50;render(false)}
 $('demo').onclick=()=>{const {English,...sets}={"English":{"checkout":{"trial":"Free for 14 days","discount":"Save 20%","price":"Pay €49"},"welcome":"Hello {{name}}","invoice":"Invoice {id}","status":"Ready"},"Italian":{"checkout":{"trial":"Gratis per 14 giorni","discount":"Risparmia il 20%","price":"Paga €49"},"welcome":"Ciao {{name}}","invoice":"Fattura","status":"Pronto"},"Polish":{"checkout":{"trial":"Bezpłatnie przez 7 dni","discount":"Oszczędź 20%","price":"Zapłać €49"},"welcome":"Witaj {{user}}","invoice":"Faktura {id}","status":"Gotowe"},"Arabic":{"checkout":{"trial":"مجاناً لمدة ١٤ يوماً","discount":"وفّر ٢٥٪","price":"ادفع €٤٩"},"welcome":"مرحباً {{name}}","invoice":"فاتورة {id}","status":"جاهز"}};$('src').value=$('dst').value='';display(English,Object.entries(sets),'Sample data · Synthetic checkout and account strings')}
-$('run').onclick=async()=>{try{let read=async f=>{if(!f||f.size>2000000)throw Error('Choose JSON files under 2 MB');return JSON.parse(await f.text())}
-let s=$('src').files[0],files=[...$('dst').files];if(!files.length||files.length>12)throw Error('Select 1–12 translations')
-display(await read(s),await Promise.all(files.map(async f=>[f.name,await read(f)])),s.name+' · Local check')
-}catch(e){$('demo').click();$('msg').textContent='Check failed. Showing sample data. '+e.message}}
+function clearResults(message){
+ rows=[];shown=[];$('list').replaceChildren();$('results').hidden=true;$('msg').className='error';$('msg').textContent=message
+}
+function parse(text,label){
+ if(new Blob([text]).size>2000000)throw Error(label+' exceeds 2 MB')
+ try{return parseCatalogue(text)}catch(e){throw Error(label+' — '+e.message)}
+}
+$('compare').onclick=()=>{try{display(parse($('left').value,'Source'),[['Translation',parse($('right').value,'Translation')]],'Pasted text · Local check')}catch(e){clearResults(e.message)}}
+for(const id of ['left','right','src','dst'])$(id).oninput=()=>clearResults('Input changed. Run a new check to see results.')
+$('run').onclick=async()=>{try{
+ const s=$('src').files[0],files=[...$('dst').files]
+ if(!s||!files.length||files.length>12)throw Error('Select one source and 1–12 translation files.')
+ const all=[s,...files]
+ if(all.some(f=>f.size>2000000))throw Error('Each file must be 2 MB or smaller.')
+ const sets=await Promise.all(files.map(async(f,i)=>[(i+1)+' · '+f.name,parse(await f.text(),f.name)]))
+ display(parse(await s.text(),s.name),sets,s.name+' · Local check')
+}catch(e){clearResults(e.message)}}
 $('save').onclick=()=>{let q=v=>'"'+String(v).replace(/^(?=\s*[=+@-]|[\t\r\n])/,"'").replaceAll('"','""')+'"'
 let csv=[Object.keys(shown[0]),...shown.map(x=>Object.values(x))].map(r=>r.map(q).join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='findings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('demo').click()</script></html>

@@ -1,10 +1,13 @@
 const audit=require('./gate.cjs'),fs=require('fs'),git=(...args)=>require('child_process').execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','pipe'],maxBuffer:4000000})
+const dir=process.env.LOCALE_DIR||'locales',baseFile=process.env.LOCALE_BASE||'English.json'
+if(!/^[\w-]+(?:\/[\w-]+)*$/.test(dir)||!/^[-\w.]+\.json$/.test(baseFile))throw Error('Invalid locale configuration')
+const origin=dir+'/'+baseFile
 function scan(ref){
- const paths=git('ls-tree','-r','--name-only',ref,'--','locales').trim().split('\n').filter(x=>/^locales\/[^/]+\.json$/.test(x))
- if(!paths.includes('locales/English.json')||paths.length<2)throw Error('Missing English.json or targets')
- const read=p=>JSON.parse(git('show',ref+':'+p).replace(/^\uFEFF/,''))
- const source=read('locales/English.json'),issues=[]
- for(const file of paths.filter(f=>f!=='locales/English.json')){
+ const paths=git('ls-tree','-r','--name-only',ref,'--',dir).trim().split('\n').filter(x=>x.startsWith(dir+'/')&&/^[^/]+\.json$/.test(x.slice(dir.length+1)))
+ if(!paths.includes(origin)||paths.length<2)throw Error('Missing base file or targets')
+ const read=p=>audit.parse(git('show',ref+':'+p).replace(/^\uFEFF/,''))
+ const source=read(origin),issues=[]
+ for(const file of paths.filter(f=>f!==origin)){
   const result=audit(source,read(file))
   for(const x of result.issues)issues.push({file,...x})
  }

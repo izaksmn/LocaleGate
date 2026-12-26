@@ -1,0 +1,25 @@
+name: LocaleGate JSON translation checks
+description: Compare committed translation catalogues and flag new placeholder failures and commercial differences.
+inputs:
+  directory:
+    description: Folder of language JSON files
+    default: locales
+  source:
+    description: Source filename
+    default: English.json
+  base:
+    description: Full base commit SHA
+    required: true
+  head:
+    description: Full candidate commit SHA
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        LOCALE_DIR: ${{ inputs.directory }}
+        LOCALE_BASE: ${{ inputs.source }}
+        BASE: ${{ inputs.base }}
+        HEAD_SHA: ${{ inputs.head }}
+      run: node "$GITHUB_ACTION_PATH/delta.cjs" "$BASE" "$HEAD_SHA"
