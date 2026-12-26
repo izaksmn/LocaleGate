@@ -1,0 +1,58 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LocaleGate • Release check</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#15293e;font:15px/1.55 system-ui}header{background:#102940;color:white}main,header div{max-width:1100px;margin:auto;padding:24px}header div,.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header div{justify-content:space-between}header b{font-size:21px}header span{color:#86e3cd}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.05em;line-height:1.1;margin:16px 0}p,small{color:#516479}section,article,.tile{background:white;border:1px solid #dce3ea;border-radius:12px;padding:18px;margin:12px 0}.tile,label{flex:1;min-width:140px}.tile b{display:block;font-size:30px}button,input,select{font:inherit;max-width:100%;padding:9px;border-radius:7px;border:1px solid #c7d2db;background:white;color:inherit}input[type=file]{display:block;width:100%;margin-top:6px;font-size:13px}button{cursor:pointer;font-weight:600}button.primary{background:#00695f;color:white;border-color:#00695f}button:hover{box-shadow:0 0 0 3px #99ddcd}strong{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#00695f}.Block{color:#b02a38}.Review{color:#955500}article{overflow-wrap:anywhere;border-left:4px solid #d8a63c}article.bad{border-left-color:#cc5263}code{font-size:14px}article div{flex:1;min-width:150px}article .row{margin-top:10px}#msg{font-weight:600}#find{flex:1}h2{margin:12px 0;font-size:21px}@media(max-width:600px){main{padding:14px}label{flex-basis:100%}.tile{min-width:40%;margin:0}}</style>
+<header><div><b>◩ &nbsp;LocaleGate</b><span>● &nbsp; Offline · Files stay on this device</span></div></header>
+<main><strong>Release checks &nbsp; / &nbsp; JSON</strong><h1>Catch translation errors before release.</h1>
+<p>Check placeholders, blank values, numbers, currencies and markup across languages. Try the example below or choose your own files.</p>
+<section><div class=row><label>1 &nbsp; Source JSON<input id=src type=file accept=.json></label><label>2 &nbsp; Translations<input id=dst type=file multiple accept=.json></label><button class=primary id=run>Run checks</button><button id=demo>Reset demo</button></div></section>
+<div id=msg role=status></div><div id=stats class=row></div>
+<div class=row><h2>Findings</h2><select id=lang aria-label=Language></select><select id=level aria-label=Severity><option>All levels</option><option>Block</option><option>Review</option></select><input type=search id=find placeholder="Search keys or rules" aria-label=Search><button id=save>Export CSV</button></div>
+<div id=list></div><button id=more>Show more</button><p>Block indicates a suspected structural failure. Review numbers and missing keys manually, especially plurals and fallbacks. This checker cannot certify translation accuracy. Use simple JSON string catalogues under 2 MB each. Complex ICU messages, positional formatting, duplicate JSON keys and target-only keys are outside scope.</p><section><strong>LocaleGate for teams · proposed £49/month</strong><h2>Manage checks across repositories</h2><p>Interested in shared rules, expiring exceptions and release history? Register interest through a public GitHub issue. No file data is attached. No payment or commitment. Please omit confidential details.</p><a href="https://github.com/izaksmn/LocaleGate/issues/new?title=Team%20pilot%20interest&amp;body=I%20am%20interested%20in%20the%20proposed%20%C2%A349%2Fmonth%20team%20pilot.%0A%0ANumber%20of%20repositories%20(range%20only)%3A%20%0AMost%20useful%20feature%3A%20%0A%0AThis%20is%20a%20public%2C%20non-binding%20expression%20of%20interest.%20Please%20omit%20personal%20details%2C%20private%20code%20and%20company%20names." target="_blank" rel="noopener noreferrer">Register team interest ↗</a> &nbsp; <a href="https://github.com/izaksmn/LocaleGate">Source &amp; setup</a></section></main>
+<script>function audit(src,dst){
+ function flatten(o){
+ const m=new Map
+ function walk(v,k){if(typeof v==='string')m.set(k,v);else if(v&&typeof v==='object')for(const [p,x] of Object.entries(v))walk(x,k+'/'+p.replaceAll('~','~0').replaceAll('/','~1'));else throw Error('Expected string at '+k)}
+ if(!o||typeof o!=='object')throw Error('Expected JSON object')
+ walk(o,'');if(!m.size)throw Error('Empty catalogue');return m}
+ const a=flatten(src),b=flatten(dst),issues=[];let compared=0
+ const token=/\{\{\s*[-\w.]+\s*\}\}|\{[\p{L}\p{N}_.-]+\}|%(?:\d+\$)?[sdif]/gu
+ const nums=s=>s.normalize('NFKC').replace(token,'').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/٫/g,'.').replace(/٪/g,'%').replace(/\s+%/g,'%').match(/[-−]?\d+(?:[.,]\d+)*%?|[$€£¥₹]|\b(?:USD|GBP|EUR|JPY|BRL|INR|AUD|CAD)\b/g)||[]
+ for(const [key,source] of a){
+ const target=b.get(key),flag=(level,rule,detail)=>issues.push({level,key,rule,detail,source,target:target??''})
+ if(target===undefined){flag('Review','Missing key','Check fallback or plural rules');continue}
+ compared++
+ if(!target.trim()&&source.trim()){flag('Block','Empty value','Translation is blank');continue}
+ function check(x,y,level,name){let f=z=>z.sort().join(' · ')||'∅';let l=f(x),r=f(y);if(l!==r)flag(level,name,l+' → '+r)}
+ const vars=s=>(s.match(token)||[]).map(x=>x.replace(/\s/g,''))
+ check(vars(source),vars(target),/[{][^{}]*,/.test(source+target)?'Review':'Block','Placeholder')
+ check(nums(source),nums(target),'Review',/price|pay|bill|cost|refund|trial|plan|checkout/i.test(key)?'Commercial value':'Number or currency')
+ const tags=s=>s.match(/<\/?[\w-]+(?=[\s/>])/g)||[]
+ check(tags(source),tags(target),'Review','Markup')
+ }
+ return {total:a.size,compared,issues}
+}
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let rows=[],shown=[],limit=50
+function display(base,sets,name){
+let n=0;rows=[]
+for(let [file,data] of sets){let r=audit(base,data);n+=r.compared;rows.push(...r.issues.map(x=>({file,...x})))}
+rows.sort((a,b)=>a.level.localeCompare(b.level)||Number(a.rule==='Missing key')-Number(b.rule==='Missing key'))
+$('lang').replaceChildren(new Option('All translations',''),...sets.map(([s])=>new Option(s,s)))
+$('level').selectedIndex=0;$('find').value='';$('msg').textContent=name
+let b=rows.filter(x=>x.level==='Block').length
+$('stats').innerHTML=[['Translations',sets.length],['Strings compared',n],['Block',b],['Review',rows.length-b]].map(([k,v])=>'<div class="tile '+k+'">'+k+'<b>'+v+'</b></div>').join('')
+render()}
+function render(reset=true){
+if(reset)limit=50
+shown=rows.filter(x=>(!$('lang').value||x.file===$('lang').value)&&(!$('level').selectedIndex||x.level===$('level').value)&&(x.key+x.rule).toLowerCase().includes($('find').value.toLowerCase()))
+$('list').innerHTML=shown.slice(0,limit).map(x=>'<article class="'+(x.level==='Block'?'bad':'')+'"><strong class="'+x.level+'">'+x.level+' · '+esc(x.file)+' · '+x.rule+'</strong><br><code>'+esc(x.key)+'</code> &nbsp; '+esc(x.detail)+'<section class=row><div><small>Source</small><br><bdi>'+esc(x.source)+'</bdi></div><div><small>Translation</small><br><bdi>'+esc(x.target||'—')+'</bdi></div></section></article>').join('')||'<p>No findings in this view.</p>'
+$('more').hidden=limit>=shown.length;$('save').disabled=!shown.length}
+for(let k of ['level','find','lang'])$(k).oninput=()=>render()
+$('more').onclick=()=>{limit+=50;render(false)}
+$('demo').onclick=()=>{const {English,...sets}={"English":{"checkout":{"trial":"Free for 14 days","discount":"Save 20%","price":"Pay €49"},"welcome":"Hello {{name}}","invoice":"Invoice {id}","status":"Ready"},"Italian":{"checkout":{"trial":"Gratis per 14 giorni","discount":"Risparmia il 20%","price":"Paga €49"},"welcome":"Ciao {{name}}","invoice":"Fattura","status":"Pronto"},"Polish":{"checkout":{"trial":"Bezpłatnie przez 7 dni","discount":"Oszczędź 20%","price":"Zapłać €49"},"welcome":"Witaj {{user}}","invoice":"Faktura {id}","status":"Gotowe"},"Arabic":{"checkout":{"trial":"مجاناً لمدة ١٤ يوماً","discount":"وفّر ٢٥٪","price":"ادفع €٤٩"},"welcome":"مرحباً {{name}}","invoice":"فاتورة {id}","status":"جاهز"}};$('src').value=$('dst').value='';display(English,Object.entries(sets),'Sample data · Synthetic checkout and account strings')}
+$('run').onclick=async()=>{try{let read=async f=>{if(!f||f.size>2000000)throw Error('Choose JSON files under 2 MB');return JSON.parse(await f.text())}
+let s=$('src').files[0],files=[...$('dst').files];if(!files.length||files.length>12)throw Error('Select 1–12 translations')
+display(await read(s),await Promise.all(files.map(async f=>[f.name,await read(f)])),s.name+' · Local check')
+}catch(e){$('demo').click();$('msg').textContent='Check failed. Showing sample data. '+e.message}}
+$('save').onclick=()=>{let q=v=>'"'+String(v).replace(/^(?=\s*[=+@-]|[\t\r\n])/,"'").replaceAll('"','""')+'"'
+let csv=[Object.keys(shown[0]),...shown.map(x=>Object.values(x))].map(r=>r.map(q).join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='findings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('demo').click()</script></html>

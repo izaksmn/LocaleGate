@@ -1,0 +1,17 @@
+name: LocaleGate
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  translations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare base to proposed merge
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: node delta.cjs "$BASE" "$GITHUB_SHA"

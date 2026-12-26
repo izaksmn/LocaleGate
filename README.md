@@ -1,2 +1,32 @@
 # LocaleGate
-Check JSON translations for broken placeholders, changed prices, discounts and trial periods. Offline browser demo and GitHub Actions workflow for i18n regression checks.
+
+Catch a missing `{{name}}`, a discount that changes from 20% to 25%, or a 14-day trial translated as seven days. Check JSON translation files locally or review new findings in a GitHub pull request.
+
+**[Launch the free demo](https://izaksmn.github.io/LocaleGate/)** · [Download for offline use](https://github.com/izaksmn/LocaleGate/archive/refs/heads/main.zip) · [Register team interest](https://github.com/izaksmn/LocaleGate/issues/new?title=Team%20pilot%20interest&body=I%20am%20interested%20in%20the%20proposed%20%C2%A349%2Fmonth%20team%20pilot.%0A%0ANumber%20of%20repositories%20(range%20only)%3A%20%0AMost%20useful%20feature%3A%20%0A%0AThis%20is%20a%20public%2C%20non-binding%20expression%20of%20interest.%20Please%20omit%20personal%20details%2C%20private%20code%20and%20company%20names.)
+
+## Try it in 30 seconds
+
+Open the demo or extract the ZIP and open `index.html`. The sample has two broken placeholders and two numerical differences. Filter by language or severity, then export the findings. Replace the sample with your own JSON catalogues. The checker runs in your browser without sending file contents to a server. CSV exports include source and translated text.
+
+## Check a release
+
+With Node.js 22 or later, run these commands from the extracted folder. No packages required.
+
+```sh
+node test.cjs
+node gate.cjs locales/English.json locales/Italian.json locales/Arabic.json locales/Polish.json
+```
+
+The example intentionally exits with code 1. Code 0 means no blockers, 1 means a suspected structural problem, and 2 means an input failure.
+
+For GitHub Actions use [this workflow](.github/workflows/locale.yml) with `delta.cjs` and `gate.cjs` at the repository root. Commit your baseline first. Use `locales/English.json` and one JSON file per translation in the same directory. A pull request compares the base commit against the proposed merge, suppressing identical existing findings. Changing either string resurfaces the finding. The job summary includes key paths but omits translated text. Required status checks must be configured separately to prevent merging.
+
+## Scope
+
+Use simple UTF-8 JSON string catalogues. Missing keys, markup and numeric differences need human review. Localised numbers and intentional price changes can trigger alerts. Duplicate keys, complex ICU syntax, changes in meaning, reordered amounts and target-only keys can go undetected. Use the results as review prompts.
+
+## Team pilot · proposed £49 per organisation per month
+
+We are testing demand for shared rules, expiring exceptions and release history across repositories. These features are planned. The local checker is free to try.
+
+[Register interest via a public GitHub issue](https://github.com/izaksmn/LocaleGate/issues/new?title=Team%20pilot%20interest&body=I%20am%20interested%20in%20the%20proposed%20%C2%A349%2Fmonth%20team%20pilot.%0A%0ANumber%20of%20repositories%20(range%20only)%3A%20%0AMost%20useful%20feature%3A%20%0A%0AThis%20is%20a%20public%2C%20non-binding%20expression%20of%20interest.%20Please%20omit%20personal%20details%2C%20private%20code%20and%20company%20names.). No calls, payment or purchase commitment. Keep identifying details and private data out of the issue.

@@ -1,0 +1,10 @@
+{
+  "checkout": {
+    "trial": "مجاناً لمدة ١٤ يوماً",
+    "discount": "وفّر ٢٥٪",
+    "price": "ادفع €٤٩"
+  },
+  "welcome": "مرحباً {{name}}",
+  "invoice": "فاتورة {id}",
+  "status": "جاهز"
+}

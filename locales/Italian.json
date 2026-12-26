@@ -1,0 +1,10 @@
+{
+  "checkout": {
+    "trial": "Gratis per 14 giorni",
+    "discount": "Risparmia il 20%",
+    "price": "Paga €49"
+  },
+  "welcome": "Ciao {{name}}",
+  "invoice": "Fattura",
+  "status": "Pronto"
+}

@@ -1,0 +1,10 @@
+{
+  "checkout": {
+    "trial": "Free for 14 days",
+    "discount": "Save 20%",
+    "price": "Pay €49"
+  },
+  "welcome": "Hello {{name}}",
+  "invoice": "Invoice {id}",
+  "status": "Ready"
+}
