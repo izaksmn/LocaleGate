@@ -1,12 +1,21 @@
-name: LocaleGate JSON translation checks
+name: StringPact JSON translation checks
 description: Compare committed translation catalogues and flag new placeholder failures and commercial differences.
 inputs:
   directory:
     description: Folder of language JSON files
     default: locales
   source:
-    description: Source filename
+    description: Source filename such as en.json, or source folder such as en when each language has its own folder
     default: English.json
+  fail-on:
+    description: What fails the job. block, commercial or review
+    default: block
+  check:
+    description: changes reports findings new to this comparison. all reports every finding without a live approval
+    default: changes
+  exceptions:
+    description: Optional JSON file of approved findings with owners and expiry dates
+    default: localegate.exceptions.json
   base:
     description: Full base commit SHA
     required: true
@@ -20,6 +29,10 @@ runs:
       env:
         LOCALE_DIR: ${{ inputs.directory }}
         LOCALE_BASE: ${{ inputs.source }}
+        CHECK: ${{ inputs.check }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        LOCALE_EXCEPTIONS: ${{ inputs.exceptions }}
         BASE: ${{ inputs.base }}
         HEAD_SHA: ${{ inputs.head }}
       run: node "$GITHUB_ACTION_PATH/delta.cjs" "$BASE" "$HEAD_SHA"
+
