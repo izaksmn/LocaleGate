@@ -2,11 +2,17 @@
 
 Catch a missing `{{name}}`, a discount that changes from 20% to 25%, or a 14-day trial translated as seven days. Check JSON translation files locally or review new findings in a GitHub pull request.
 
-**[Launch the free demo](https://izaksmn.github.io/LocaleGate/)** · [Download for offline use](https://github.com/izaksmn/LocaleGate/archive/refs/heads/main.zip) · [Register team interest](https://github.com/izaksmn/LocaleGate/issues/new?title=Team%20pilot%20interest&body=I%20am%20interested%20in%20the%20proposed%20%C2%A349%2Fmonth%20team%20pilot.%0A%0ANumber%20of%20repositories%20(range%20only)%3A%20%0AMost%20useful%20feature%3A%20%0A%0AThis%20is%20a%20public%2C%20non-binding%20expression%20of%20interest.%20Please%20omit%20personal%20details%2C%20private%20code%20and%20company%20names.)
+**[Launch the free demo](https://izaksmn.github.io/LocaleGate/)** · [Download for offline use](https://github.com/izaksmn/LocaleGate/archive/refs/heads/main.zip) · [Register team interest](mailto:contentcreation.company.ltd+localegate@gmail.com?subject=LocaleGate%20Team%20pilot&body=Please%20notify%20me%20about%20LocaleGate%20Team.%20)%3A%20%0AMost%20useful%20feature%3A%20%0A%0AThis%20is%20a%20public%2C%20non-binding%20expression%20of%20interest.%20Please%20omit%20personal%20details%2C%20private%20code%20and%20company%20names.)
 
 ## Try it in 30 seconds
 
 Open the demo or extract the ZIP and open `index.html`. The sample has two broken placeholders and two numerical differences. Filter by language or severity, then export the findings. Replace the sample with your own JSON catalogues. The checker runs in your browser without sending file contents to a server. CSV exports include source and translated text.
+
+[日本語](https://izaksmn.github.io/LocaleGate/ja/) · [Deutsch](https://izaksmn.github.io/LocaleGate/de/) · [Português](https://izaksmn.github.io/LocaleGate/pt-br/) · [Español](https://izaksmn.github.io/LocaleGate/es/)
+
+## Review commercial terms
+
+[Check an example](https://izaksmn.github.io/LocaleGate/#commercial) covering a changed billing interval, refund wording and warranty duration. The checker looks for common terms in English, Japanese, German, Spanish and Portuguese when key names indicate commercial content. A flag is a prompt to review the wording manually. Unrecognised phrases can pass silently.
 
 ## Try without files
 
@@ -58,4 +64,4 @@ Use simple UTF-8 JSON string catalogues. Missing keys, markup and numeric differ
 
 We are testing demand for shared rules, expiring exceptions and release history across repositories. These features are planned. The local checker is free to try.
 
-[Register interest via a public GitHub issue](https://github.com/izaksmn/LocaleGate/issues/new?title=Team%20pilot%20interest&body=I%20am%20interested%20in%20the%20proposed%20%C2%A349%2Fmonth%20team%20pilot.%0A%0ANumber%20of%20repositories%20(range%20only)%3A%20%0AMost%20useful%20feature%3A%20%0A%0AThis%20is%20a%20public%2C%20non-binding%20expression%20of%20interest.%20Please%20omit%20personal%20details%2C%20private%20code%20and%20company%20names.). No calls, payment or purchase commitment. Keep identifying details and private data out of the issue.
+[Register interest by email](mailto:contentcreation.company.ltd+localegate@gmail.com?subject=LocaleGate%20Team%20pilot&body=Please%20notify%20me%20about%20LocaleGate%20Team.%20)%3A%20%0AMost%20useful%20feature%3A%20%0A%0AThis%20is%20a%20public%2C%20non-binding%20expression%20of%20interest.%20Please%20omit%20personal%20details%2C%20private%20code%20and%20company%20names.). No calls, payment or purchase commitment. Keep identifying details and private data out of the email.

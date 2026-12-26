@@ -26,9 +26,9 @@ function audit(src,dst){
  const nums=s=>s.normalize('NFKC').replace(token,'').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/٫/g,'.').replace(/٪/g,'%').replace(/\s+%/g,'%').match(/[-−]?\d+(?:[.,]\d+)*%?|[$€£¥₹]|\b(?:USD|GBP|EUR|JPY|BRL|INR|AUD|CAD)\b/g)||[]
  const duration=s=>{
   const unitGroups=[
-   ['day','days','jour','jours','día','días','giorno','giorni','tag','tage','tagen','dni','dnia','дней','يوم','يوما','أيام','日','天'],
-   ['month','months','mois','mes','meses','mese','mesi','monat','monate','monaten','miesięcy','شهر','شهرا','أشهر','か月','ヶ月','个月'],
-   ['year','years','an','ans','año','años','anno','anni','jahr','jahre','lat','سنة','年'],
+   ['day','days','jour','jours','día','días','dia','dias','日間','giorno','giorni','tag','tage','tagen','dni','dnia','дней','يوم','يوما','أيام','日','天'],
+   ['month','months','mois','mes','meses','mês','カ月','か月間','mese','mesi','monat','monate','monaten','miesięcy','شهر','شهرا','أشهر','か月','ヶ月','个月'],
+   ['year','years','an','ans','año','años','ano','anos','年間','anno','anni','jahr','jahre','lat','سنة','年'],
    ['week','weeks','semaine','semaines','semana','semanas','settimana','settimane','woche','wochen','tygodni','أسبوع','週間','周']]
   return [...s.toLowerCase().normalize('NFKC').replace(/\p{M}/gu,'').matchAll(/\p{Nd}+\s*(\p{L}+)/gu)].map(m=>unitGroups.find(a=>a.includes(m[1]))?.[0]).filter(Boolean)
  }
@@ -43,6 +43,19 @@ function audit(src,dst){
  check(nums(source),nums(target),'Review',/price|pay|bill|cost|refund|trial|plan|checkout/i.test(key)?'Commercial value':'Number or currency')
  const left=duration(source),right=duration(target)
  if(left.length&&right.length)check(left,right,'Review','Time unit')
+ const commercial=/refund|return|warrant|guarantee|cancel|billing|price|plan|subscription|checkout|renew|trial|payment|discount|offer|purchase/i.test(key)
+ if(commercial){
+  const cadence=s=>[
+   ['monthly',/\b(monthly|per month|monatlich|pro monat|mensual|al mes|mensal|por mês)\b|毎月|月額/iu],
+   ['annual',/\b(annual(?:ly)?|yearly|per year|jährlich|pro jahr|anual|al año|por ano)\b|毎年|年額/iu],
+   ['weekly',/\b(weekly|per week|wöchentlich|semanal|por semana)\b|毎週/iu],
+   ['once',/\b(one[- ]time|einmalig|pago único|pagamento único)\b|買い切り/iu]
+  ].filter(([,re])=>re.test(s)).map(([k])=>k)
+  const negated=s=>/\b(no|not|never|non|without|cannot|kein(?:e|en|er|em|es)?|nicht|ohne|sin|não|sem|nenhum|ningún)\b|不可|できません|なし|対象外/iu.test(s.normalize('NFC').replace(/não/giu,'nao').replace(/\bnao\b/gi,'not'))
+  if(negated(source)!==negated(target))flag('Review','Policy wording','Negative wording differs. Verify the promise manually.')
+  const l=cadence(source),r=cadence(target)
+  if(l.length||r.length)check(l,r,'Review','Billing frequency')
+ }
  const links=s=>s.match(/https?:\/\/[^\s<>"']+/gi)||[]
  check(links(source),links(target),'Review','Link destination')
  const tags=s=>s.match(/<\/?[\w-]+(?=[\s/>])/g)||[]
